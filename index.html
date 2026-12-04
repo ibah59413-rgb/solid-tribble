@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Banna AI is your thoughtful everyday assistant for ideas, plans, and the little things that move life forward.">
+  <title>Banna AI — A little help goes a long way</title>
+  <style>
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #F5A623;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-inline: 32px;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding-inline: 20px; }
+}
+
+/* Nav */
+.site-nav {
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  position: sticky;
+  top: 0;
+  background: rgba(11, 11, 11, .85);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.site-nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #111;
+  font-size: 20px;
+  background: linear-gradient(180deg, #ffc266, #F5A623);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a:not(.btn-primary) {
+  color: rgba(255, 255, 255, .75);
+  font-size: 14px;
+}
+
+.nav-links a:not(.btn-primary):hover,
+.footer-links a:hover { color: #fff; }
+
+@media (max-width: 560px) {
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.btn-primary) { display: none; }
+}
+
+/* Buttons */
+.btn-primary,
+.btn-ghost {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-family: inherit;
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ffc266, #F5A623);
+  color: #0d0d0d;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(245, 166, 35, .3);
+  transition: background .15s ease, transform .15s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #ffcf85, #ffb84d);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, .04);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .15);
+  transition: border-color .15s ease;
+}
+
+.btn-ghost:hover { border-color: rgba(255, 255, 255, .3); }
+.btn-sm { height: 40px; padding: 0 20px; font-size: 14px; }
+
+:focus-visible {
+  outline: 2px solid #ffc266;
+  outline-offset: 4px;
+}
+
+/* Pill */
+.pill {
+  font-size: 13px;
+  font-weight: 600;
+  color: #F5A623;
+  background: rgba(245, 166, 35, .1);
+  border: 1px solid rgba(245, 166, 35, .25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  padding-block: 96px 80px;
+}
+
+.hero-copy {
+  flex: 999 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 620px;
+}
+
+.hero-copy h1 em { color: #F5A623; font-style: normal; }
+
+@media (max-width: 640px) {
+  .hero { padding-block: 64px 56px; gap: 44px; }
+  .hero-copy h1 { font-size: 36px; }
+}
+
+.hero-copy p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .65);
+  max-width: 480px;
+}
+
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero-note { font-size: 13px; color: rgba(255, 255, 255, .45); margin-top: 8px; }
+.hero-visual { flex: 1 1 300px; display: flex; justify-content: center; }
+
+/* Phone mockup */
+.phone-frame {
+  width: 300px;
+  height: 650px;
+  border-radius: 40px;
+  background: #000;
+  border: 8px solid #1c1c1c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .04);
+  overflow: hidden;
+  position: relative;
+  flex: none;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(120% 70% at 50% -10%, #1c1816 0%, #0d0d0d 55%);
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.phone-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 6px; }
+.phone-header h3 { margin: 0; font-size: 15px; color: #fff; }
+.phone-avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(245, 166, 35, .18); color: #ffc266; font-size: 12px; }
+.phone-search { margin: 6px 16px 12px; display: flex; align-items: center; gap: 8px; background: #161616; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; padding: 8px 8px 8px 12px; color: rgba(255, 255, 255, .4); font-size: 11px; }
+.phone-search .dot { margin-left: auto; width: 22px; height: 22px; border-radius: 8px; background: linear-gradient(180deg, #ffbb4d, #F5A623); flex: none; }
+.phone-label { margin: 0 16px 8px; color: rgba(255, 255, 255, .46); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.phone-grid { margin: 0 16px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.phone-card { background: linear-gradient(180deg, #191919, #141414); border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.phone-card .card-icon { font-size: 17px; }
+.phone-card span { font-size: 11px; font-weight: 600; color: #fff; }
+.phone-card small { font-size: 9px; color: rgba(255, 255, 255, .45); }
+.phone-recent { margin: 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.phone-recent-item { background: #161616; border: 1px solid rgba(255, 255, 255, .06); border-radius: 10px; padding: 8px 10px; font-size: 11px; color: #fff; }
+.phone-recent-item small { display: block; color: rgba(255, 255, 255, .42); font-size: 9px; margin-top: 4px; }
+.phone-nav { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-around; padding: 10px 12px 16px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 9px; color: rgba(255, 255, 255, .4); }
+.phone-nav span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.phone-nav .fab { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(180deg, #ffbb4d, #F5A623); margin-top: -20px; box-shadow: 0 6px 16px rgba(245, 166, 35, .45); color: #111; font-size: 22px; display: grid; place-items: center; }
+
+/* Section headings */
+.section { padding-block: 72px; display: flex; flex-direction: column; gap: 40px; }
+.section-border { border-top: 1px solid rgba(255, 255, 255, .08); }
+.section-head { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+.section-head h2 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+@media (max-width: 640px) { .section-head h2 { font-size: 26px; } }
+.section-head p { margin: 0; font-size: 15px; color: rgba(255, 255, 255, .6); line-height: 1.6; }
+
+/* Feature grid */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
+.feature-card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 18px; background: linear-gradient(180deg, #171717, #121212); border: 1px solid rgba(255, 255, 255, .08); }
+.feature-card .icon { font-size: 26px; }
+.feature-card h3 { margin: 0; font-size: 17px; }
+.feature-card p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, .6); line-height: 1.5; }
+
+/* Steps */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; }
+.step { display: flex; gap: 16px; }
+.step-num { width: 36px; height: 36px; border-radius: 50%; background: rgba(245, 166, 35, .12); border: 1px solid rgba(245, 166, 35, .35); color: #F5A623; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex: none; }
+.step-copy h3 { margin: 0 0 8px; font-size: 16px; }
+.step-copy p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, .6); line-height: 1.5; }
+
+/* Pricing */
+.plans { display: flex; flex-wrap: wrap; gap: 24px; }
+.plan-card { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; flex: 1 1 260px; min-width: 0; background: linear-gradient(180deg, #171717, #121212); border: 1px solid rgba(255, 255, 255, .1); }
+.plan-card.featured { background: linear-gradient(180deg, rgba(245, 166, 35, .14), rgba(245, 166, 35, .04)); border: 1.5px solid #F5A623; position: relative; box-shadow: 0 10px 30px rgba(245, 166, 35, .18); }
+.badge { position: absolute; top: -12px; right: 20px; background: linear-gradient(180deg, #ffc266, #F5A623); color: #0d0d0d; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.plan-card h3 { margin: 0; font-size: 17px; }
+.plan-price { margin: 4px 0 0; font-size: 28px; font-weight: 700; }
+.plan-price span { font-size: 14px; color: rgba(255, 255, 255, .5); font-weight: 400; }
+.plan-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .75); }
+.plan-card li::before { content: '✓'; color: #F5A623; margin-right: 9px; }
+.plan-card.featured ul { color: rgba(255, 255, 255, .85); }
+.plan-card .btn-ghost, .plan-card .btn-primary { margin-top: auto; }
+
+/* CTA band */
+.cta-band { border-top: 1px solid rgba(255, 255, 255, .08); background: radial-gradient(60% 140% at 50% 0%, rgba(245, 166, 35, .1), rgba(245, 166, 35, 0)); }
+.cta-band .wrap { padding-block: 72px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.cta-band h2 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; max-width: 560px; }
+@media (max-width: 640px) { .cta-band h2 { font-size: 24px; } }
+.cta-band p { margin: 0; color: rgba(255, 255, 255, .6); font-size: 15px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid rgba(255, 255, 255, .08); }
+.site-footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.site-footer small { font-size: 13px; color: rgba(255, 255, 255, .45); }
+.footer-links { display: flex; gap: 20px; font-size: 13px; }
+.footer-links a { color: rgba(255, 255, 255, .55); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Banna AI home"><span class="logo-mark" aria-hidden="true">✳</span><span>Banna AI</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn-primary btn-sm" href="#get-started">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="pill">✦ Your everyday AI companion</span>
+        <h1 id="hero-title">Big ideas. Little tasks. <em>All handled.</em></h1>
+        <p>Meet Banna, the thoughtful AI that helps you get unstuck, get organized, and make more room for what matters.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#get-started">Meet your new assistant <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="btn-ghost" href="#features">See what Banna can do</a>
+        </div>
+        <span class="hero-note">A calmer way to get things done. No complicated setup.</span>
+      </div>
+
+      <div class="hero-visual" aria-label="Preview of the Banna AI mobile app">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-header"><h3>Good morning ☀️</h3><span class="phone-avatar" aria-label="Your profile">B</span></div>
+            <div class="phone-search"><span>What can I help with?</span><span class="dot" aria-hidden="true">✦</span></div>
+            <p class="phone-label">Your shortcuts</p>
+            <div class="phone-grid">
+              <div class="phone-card"><span class="card-icon" aria-hidden="true">✍️</span><span>Write it</span><small>Words, your way</small></div>
+              <div class="phone-card"><span class="card-icon" aria-hidden="true">🧠</span><span>Think it through</span><small>Ideas &amp; answers</small></div>
+              <div class="phone-card"><span class="card-icon" aria-hidden="true">🗓️</span><span>Plan my day</span><small>One step at a time</small></div>
+              <div class="phone-card"><span class="card-icon" aria-hidden="true">✨</span><span>Make it better</span><small>Fresh perspective</small></div>
+            </div>
+            <p class="phone-label">Pick up where you left off</p>
+            <div class="phone-recent">
+              <div class="phone-recent-item">A simple meal plan for this week<small>Yesterday · Planning</small></div>
+              <div class="phone-recent-item">Ideas for a weekend outdoors<small>Monday · Brainstorming</small></div>
+              <div class="phone-recent-item">Make this email sound warmer<small>Monday · Writing</small></div>
+            </div>
+            <div class="phone-nav" aria-hidden="true">
+              <span>⌂<small>Home</small></span><span>◷<small>History</small></span><span class="fab">+</span><span>♡<small>Saved</small></span><span>☻<small>Profile</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="features" aria-labelledby="features-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <span class="pill">Made for real life</span>
+          <h2 id="features-title">A capable assistant, without the fuss.</h2>
+          <p>From the quick question on your mind to the project you keep putting off, Banna is ready to help you move forward.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="icon" aria-hidden="true">💬</span><h3>Talk it out</h3><p>Ask naturally, follow your curiosity, and get clear answers that meet you where you are.</p></article>
+          <article class="feature-card"><span class="icon" aria-hidden="true">✍️</span><h3>Find the right words</h3><p>Draft a message, shape an idea, or make a tricky note sound just like you.</p></article>
+          <article class="feature-card"><span class="icon" aria-hidden="true">🧩</span><h3>Make a plan</h3><p>Turn a big, messy to-do into a few manageable next steps you can actually take.</p></article>
+          <article class="feature-card"><span class="icon" aria-hidden="true">🌱</span><h3>Build on your ideas</h3><p>Brainstorm without judgment and discover new angles, possibilities, and inspiration.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="how-it-works" aria-labelledby="steps-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <span class="pill">Simple from the start</span>
+          <h2 id="steps-title">A little help is three taps away.</h2>
+          <p>No prompt guides or learning curve required. Just bring whatever's on your mind.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step"><span class="step-num">1</span><div class="step-copy"><h3>Tell Banna what you need</h3><p>Ask a question, share a rough idea, or explain what you're trying to get done.</p></div></article>
+          <article class="step"><span class="step-num">2</span><div class="step-copy"><h3>Shape the answer together</h3><p>Ask for a different angle, more detail, or a version that feels more like you.</p></div></article>
+          <article class="step"><span class="step-num">3</span><div class="step-copy"><h3>Take your next step</h3><p>Save what you love and get on with your day—with one less thing weighing on you.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <span class="pill">Straightforward plans</span>
+          <h2 id="pricing-title">Start free. Find your flow.</h2>
+          <p>Get a feel for Banna at your own pace. Upgrade when you want a little more room to think.</p>
+        </div>
+        <div class="plans">
+          <article class="plan-card">
+            <h3>Free</h3><p class="plan-price">$0 <span>/ forever</span></p>
+            <ul><li>Everyday AI conversations</li><li>Writing and brainstorming help</li><li>Save your favorite chats</li><li>No credit card needed</li></ul>
+            <a class="btn-ghost" href="#get-started">Get started free</a>
+          </article>
+          <article class="plan-card featured">
+            <span class="badge">More room to grow</span>
+            <h3>Banna Plus</h3><p class="plan-price">$9 <span>/ month</span></p>
+            <ul><li>Everything in Free</li><li>More conversations, every day</li><li>Longer, deeper sessions</li><li>Priority access to new tools</li></ul>
+            <a class="btn-primary" href="#get-started">Choose Plus</a>
+          </article>
+          <article class="plan-card">
+            <h3>For teams</h3><p class="plan-price">Let's talk</p>
+            <ul><li>Shared team workspace</li><li>Tools for your team's workflow</li><li>Flexible seats and support</li><li>Made to grow with you</li></ul>
+            <a class="btn-ghost" href="mailto:hello@banna.ai">Contact us</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="get-started" aria-labelledby="cta-title">
+      <div class="wrap">
+        <span class="pill">Your next good idea starts here</span>
+        <h2 id="cta-title">Ready for a little more headspace?</h2>
+        <p>Bring Banna whatever's on your mind. We'll figure it out together.</p>
+        <a class="btn-primary" href="mailto:hello@banna.ai?subject=I'd%20like%20to%20try%20Banna">Get started with Banna <span aria-hidden="true">&nbsp;→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true">✳</span><span>Banna AI</span></a>
+      <small>© <span id="year">2026</span> Banna AI. A little help goes a long way.</small>
+      <div class="footer-links"><a href="mailto:hello@banna.ai">Contact</a><a href="#pricing">Pricing</a><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
